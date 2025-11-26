@@ -1,0 +1,21 @@
+@startuml C4_Context_SmartHome
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title Интеграция сервисов умного дома
+
+Person(owner, "Собственник", "Управляет умным домом через мобильное приложение")
+Person(visitor, "Гость", "Звонит в домофон или подъезжает к шлагбауму")
+
+System(propdev, "PropDevelopment", "Система управления недвижимостью")
+
+System_Ext(smart_home, "Платформа Умный дом", "Домофон и умный шлагбаум")
+
+Rel(owner, propdev, "Управляет доступом, добавляет номера авто")
+Rel(propdev, owner, "Push-уведомления о событиях доступа")
+
+Rel(visitor, smart_home, "Звонит в домофон, проходит по биометрии, подъезжает к шлагбауму")
+
+Rel(propdev, smart_home, "Команды управления устройствами")
+Rel_Back(smart_home, propdev, "События доступа")
+
+@enduml
